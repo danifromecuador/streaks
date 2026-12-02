@@ -84,7 +84,7 @@ export const CreateEditModal = ({ open, onClose, onSubmit, type, isEdit = false,
       setShowUrlSuggestions(false)
       setActiveUrlSuggestionIndex(-1)
     }
-  }, [open])
+  }, [open, reset])
 
   /**
    * Wrapper submit handler that prevents full page reload and

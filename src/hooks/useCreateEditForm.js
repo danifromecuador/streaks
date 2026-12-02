@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { buildLinkItem, validateForm } from '../utils/linkItemForm'
 
 const INITIAL_ERRORS = { name: '', url: '' }
@@ -21,11 +21,12 @@ export const useCreateEditForm = (onSubmit, initialItem = null) => {
     }
   }, [initialItem])
 
-  const reset = () => {
+  /** Stable across renders so it can be used as an effect dependency. */
+  const reset = useCallback(() => {
     setName('')
     setUrl('')
     setErrors(INITIAL_ERRORS)
-  }
+  }, [])
 
   const submit = () => {
     const next = validateForm(name, url)
