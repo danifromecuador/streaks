@@ -10,27 +10,16 @@ npm install
 
 ## Running the app
 
-**Without seed data** (empty streaks and bookmarks):
-
 ```bash
 npm run dev
 ```
 
-**With seed data** (10 streaks + 40 bookmarks for testing):
+The app starts empty with a welcome screen offering two options:
 
-1. Generate the seed file:
-   ```bash
-   npm run seed
-   ```
-   This writes `public/seed-data.json` from `seeds/streaks.seed.json` and `seeds/shortcuts.seed.json`.
+- **Sign in with Google** — for real users, to save streaks and bookmarks (coming soon).
+- **Try the demo** — loads sample streaks and bookmarks from `seeds/` so visitors can try the app without an account. Leave the demo from the config panel (gear icon) with **Exit demo**.
 
-2. Start the app with the seed loader enabled:
-   ```bash
-   VITE_LOAD_SEED=true npm run dev
-   ```
-   On first load, the app will replace any existing streaks and bookmarks with the seed data.
-
-If you run `npm run dev` without `VITE_LOAD_SEED=true`, the app will not load the seed file; use this when you want to keep or start with empty data.
+The demo loads fewer items than each section allows, so the **+** button stays available to add your own.
 
 ## Other commands
 
