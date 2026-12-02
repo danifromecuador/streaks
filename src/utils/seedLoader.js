@@ -5,6 +5,10 @@ import { buildLinkItem } from './linkItemForm'
 import demoStreaks from '../../seeds/streaks.seed.json'
 import demoBookmarks from '../../seeds/shortcuts.seed.json'
 
+/** Demo loads fewer items than the section limits (10 streaks, 40 bookmarks) so the + button stays visible for visitors to add their own. */
+const DEMO_STREAKS_COUNT = 7
+const DEMO_BOOKMARKS_COUNT = 29
+
 /** Removes every streak and bookmark from the stores. */
 export function clearAll() {
   const { streaks, deleteStreak } = useStreakStore.getState()
@@ -27,7 +31,10 @@ export function applySeed(data) {
 
 /** Loads the bundled demo data and switches the session to demo mode. */
 export function startDemo() {
-  applySeed({ streaks: demoStreaks, bookmarks: demoBookmarks })
+  applySeed({
+    streaks: demoStreaks.slice(0, DEMO_STREAKS_COUNT),
+    bookmarks: demoBookmarks.slice(0, DEMO_BOOKMARKS_COUNT),
+  })
   useSessionStore.getState().setMode('demo')
 }
 
