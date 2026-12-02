@@ -51,4 +51,8 @@ export const classes = {
   modalActions: 'flex gap-[1vw]',
   modalInput: btnInputBase,
   modalSubmitBtn: `cursor-pointer w-fit mt-[3vh] ${btnBg} ${btnInputBase} px-[0.5vw] ${btnEffects}`,
+
+  // Welcome modal / session actions
+  welcomeBtn: `cursor-pointer w-[16vw] py-[0.6vh] flex justify-center items-center gap-[0.5vw] ${btnBg} ${btnInputBase} ${btnEffects}`,
+  configContent: 'h-full flex flex-col gap-[1vw] p-[calc((1vw+1vh)/2)] pt-[calc((1vw+1vh)*2)]',
 }

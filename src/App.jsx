@@ -1,19 +1,21 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Config } from './components/Config'
 import { StreakSection } from './components/StreakSection'
 import { BookmarkSection } from './components/BookmarkSection'
+import { WelcomeModal } from './components/modals/WelcomeModal'
 import { classes } from './classes'
-import { fetchSeedData, applySeed } from './utils/seedLoader'
+import { useSessionStore } from './store/session'
+import { startDemo, exitDemo } from './utils/seedLoader'
 
-/** Root layout: streaks section, bookmarks section, and config panel. */
+/** Root layout: streaks section, bookmarks section, config panel, and the welcome screen until a session mode is chosen. */
 export const App = () => {
   const [configOpen, setConfigOpen] = useState(false)
+  const mode = useSessionStore((s) => s.mode)
 
-  useEffect(() => {
-    if (import.meta.env.VITE_LOAD_SEED === 'true') {
-      fetchSeedData().then((data) => data && applySeed(data))
-    }
-  }, [])
+  const handleExitDemo = () => {
+    exitDemo()
+    setConfigOpen(false)
+  }
 
   return (
     <div className={classes.app}>
@@ -24,7 +26,13 @@ export const App = () => {
           onConfigClick={() => setConfigOpen(true)}
         />
       </div>
-      <Config open={configOpen} onClose={() => setConfigOpen(false)} />
+      <Config
+        open={configOpen}
+        onClose={() => setConfigOpen(false)}
+        mode={mode}
+        onExitDemo={handleExitDemo}
+      />
+      <WelcomeModal open={mode === null} onDemo={startDemo} />
     </div>
   )
 }
